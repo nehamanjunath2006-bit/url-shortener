@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shortify — Make every link count</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/script.js" defer></script>
+</head>
+<body>
+<header class="header"><div class="shell nav">
+<a class="brand" href="/"><span class="brand-icon">↗</span>shortify<span class="dot">.</span></a>
+<nav><a href="#shorten">Shorten</a><a href="#history">My links</a><a href="/docs" target="_blank" rel="noopener">API <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main class="shell">
+<section class="hero" id="shorten">
+<div class="eyebrow"><span></span> YOUR LINK, REIMAGINED</div>
+<h1>Long story.<br><em>Short link.</em></h1>
+<p>Make unwieldy URLs memorable. Share them anywhere and see how often they’re opened.</p>
+<form id="shorten-form" class="shortener">
+<label for="long-url">Your destination URL</label>
+<div class="field-row"><input id="long-url" name="long-url" type="url" required placeholder="https://example.com/your/long/link" maxlength="2083" autocomplete="url"><button id="submit" type="submit">Shorten link <span aria-hidden="true">↗</span></button></div>
+<p class="hint">Paste any valid HTTP or HTTPS link.</p>
+<div id="message" role="status" aria-live="polite"></div>
+<div id="result" class="result" hidden>
+<div><span class="result-label">YOUR SHORT LINK</span><a id="short-link" href="#" target="_blank" rel="noopener"></a></div><button type="button" class="secondary" id="copy">Copy link</button>
+</div>
+</form>
+</section>
+<section id="history" class="history">
+<div class="section-head"><div><h2>My links</h2><p>Links created in this browser and their click activity.</p></div><button id="refresh" type="button" class="secondary">↻ Refresh</button></div>
+<div class="metrics"><article><span>Links created</span><strong id="link-count">0</strong></article><article><span>Total clicks</span><strong id="click-count">0</strong></article></div>
+<div class="table-card">
+<div class="table-scroll"><table><thead><tr><th>Short link</th><th>Destination</th><th>Clicks</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="links"></tbody></table></div>
+<div id="empty" class="empty"><span class="empty-icon">↗</span><h3>Your links will appear here</h3><p>Shorten your first URL to start tracking it.</p></div>
+<div id="history-error" role="status"></div>
+</div>
+</section>
+<dialog id="detail"><div class="section-head"><h2>Link analytics</h2><button id="close-detail" class="secondary" type="button">Close</button></div><p id="detail-code"></p><div id="detail-content" role="status"></div></dialog>
+</main>
+<footer class="shell"><span>shortify.</span><span>Built with FastAPI &amp; Base62</span></footer>
+</body></html>

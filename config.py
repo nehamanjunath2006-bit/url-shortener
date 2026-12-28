@@ -1,6 +1,7 @@
 import os
+from pathlib import Path
 
-DB_URL = "postgresql://postgres:postgres123@localhost:5432/url_db"
-REDIS_HOST = "localhost"
-REDIS_PORT = 6379
-
+ROOT = Path(__file__).resolve().parent
+DB_PATH = Path(os.environ.get("URL_SHORTENER_DB", str(ROOT / "url_shortener.db")))
+# Optional public origin, e.g. https://short.example.com (no trailing slash)
+PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
